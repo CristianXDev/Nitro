@@ -11,6 +11,52 @@ window.addEventListener('scroll', () => {
     }
 });
 
+/* Menú flotante de navegación */
+const navMenuToggle = document.getElementById('navMenuToggle');
+const navFloatingMenu = document.getElementById('navFloatingMenu');
+const navMenuEsc = document.getElementById('navMenuEsc');
+
+function setFloatingMenuState(isOpen) {
+    if (!navMenuToggle || !navFloatingMenu) return;
+    navMenuToggle.classList.toggle('is-open', isOpen);
+    navMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    navMenuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    navFloatingMenu.classList.toggle('is-open', isOpen);
+    navFloatingMenu.setAttribute('aria-hidden', String(!isOpen));
+}
+
+if (navMenuToggle && navFloatingMenu) {
+    navMenuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navFloatingMenu.classList.contains('is-open');
+        setFloatingMenuState(!isOpen);
+    });
+
+    if (navMenuEsc) {
+        navMenuEsc.addEventListener('click', () => setFloatingMenuState(false));
+    }
+
+    navFloatingMenu.querySelectorAll('.nav-floating-link').forEach((link) => {
+        link.addEventListener('click', () => setFloatingMenuState(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navFloatingMenu.classList.contains('is-open')) {
+            setFloatingMenuState(false);
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (
+            navFloatingMenu.classList.contains('is-open') &&
+            !navFloatingMenu.contains(e.target) &&
+            !navMenuToggle.contains(e.target)
+        ) {
+            setFloatingMenuState(false);
+        }
+    });
+}
+
 /* ========================
          CARRUSEL
 =========================== */

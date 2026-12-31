@@ -41,10 +41,88 @@
             <a href="#contacto">Contacto</a>
         </div>
         <div>
-            <a href="https://github.com/CristianXDev/nitro" target="_blank" class="nav-btn"><i class="bx bxl-github"></i> Repositorio</a>
+            <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navFloatingMenu">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+            </button>
         </div>
     </nav>
     <!-- /NAVABR -->
+
+    <!-- FLOATING MENU -->
+    <aside class="nav-floating-menu" id="navFloatingMenu" aria-label="Menú de navegación" aria-hidden="true">
+        <div class="nav-floating-header">
+            <span class="nav-floating-title">NAVEGACIÓN</span>
+            <kbd class="nav-floating-esc" id="navMenuEsc" title="Cerrar (Esc)">ESC</kbd>
+        </div>
+        <ul class="nav-floating-list">
+            <li>
+                <a href="#home" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-home-alt'></i>
+                        <span>Inicio</span>
+                    </span>
+                    <span class="nav-floating-num">01</span>
+                </a>
+            </li>
+            <li>
+                <a href="#proyectos" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-grid-alt'></i>
+                        <span>Proyectos</span>
+                    </span>
+                    <span class="nav-floating-num">02</span>
+                </a>
+            </li>
+            <li>
+                <a href="#sobre-nosotros" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-user'></i>
+                        <span>Sobre nosotros</span>
+                    </span>
+                    <span class="nav-floating-num">03</span>
+                </a>
+            </li>
+            <li>
+                <a href="#planes" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-purchase-tag-alt'></i>
+                        <span>Planes</span>
+                    </span>
+                    <span class="nav-floating-num">04</span>
+                </a>
+            </li>
+            <li>
+                <a href="#equipo" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-group'></i>
+                        <span>Equipo</span>
+                    </span>
+                    <span class="nav-floating-num">05</span>
+                </a>
+            </li>
+            <li>
+                <a href="#faq" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-help-circle'></i>
+                        <span>FAQ</span>
+                    </span>
+                    <span class="nav-floating-num">06</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contacto" class="nav-floating-link">
+                    <span class="nav-floating-left">
+                        <i class='bx bx-envelope'></i>
+                        <span>Contacto</span>
+                    </span>
+                    <span class="nav-floating-num">07</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+    <!-- /FLOATING MENU -->
 
     <!-- HEADER / HERO -->
     <header class="hero" id="home">

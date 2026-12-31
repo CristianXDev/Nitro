@@ -87,6 +87,185 @@ nav.scrolled {
     font-size: 1.2rem; 
 }
 
+/* Botón menú escalonado */
+.nav-menu-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease;
+}
+
+.nav-menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-menu-toggle .bar {
+    display: block;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: var(--text-color);
+    transition: transform 0.28s ease, opacity 0.22s ease, width 0.28s ease;
+    transform-origin: center;
+}
+
+.nav-menu-toggle .bar-1 {
+    width: 24px;
+}
+
+.nav-menu-toggle .bar-2 {
+    width: 16px;
+}
+
+.nav-menu-toggle .bar-3 {
+    width: 10px;
+}
+
+.nav-menu-toggle.is-open .bar-1 {
+    width: 22px;
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.nav-menu-toggle.is-open .bar-2 {
+    opacity: 0;
+    transform: translateX(-6px);
+}
+
+.nav-menu-toggle.is-open .bar-3 {
+    width: 22px;
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Contenedor flotante de navegación */
+.nav-floating-menu {
+    position: fixed;
+    top: 5.2rem;
+    right: 5%;
+    width: min(360px, calc(100% - 2rem));
+    background: rgba(17, 17, 19, 0.92);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 1.25rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    z-index: 1001;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.nav-floating-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.nav-floating-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.5rem 0.95rem;
+}
+
+.nav-floating-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.nav-floating-esc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.22rem 0.55rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-floating-esc:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.nav-floating-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.nav-floating-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.65rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #f3f3f5;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-floating-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.nav-floating-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.nav-floating-left i {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.2s ease;
+}
+
+.nav-floating-link:hover .nav-floating-left i {
+    color: #ffffff;
+}
+
+.nav-floating-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.48);
+    transition: color 0.2s ease;
+}
+
+.nav-floating-link:hover .nav-floating-num {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 768px) {
+    .nav-floating-menu {
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        top: 4.8rem;
+    }
+}
+
 /* ========================
    HERO (ESTILO AGENCIA)
 =========================== */
