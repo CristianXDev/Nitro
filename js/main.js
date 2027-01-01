@@ -55,6 +55,12 @@ if (navMenuToggle && navFloatingMenu) {
             setFloatingMenuState(false);
         }
     });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navFloatingMenu.classList.contains('is-open')) {
+            setFloatingMenuState(false);
+        }
+    });
 }
 
 /* ========================

@@ -87,14 +87,14 @@ nav.scrolled {
     font-size: 1.2rem; 
 }
 
-/* Botón menú escalonado */
+/* Botón menú escalonado (solo mobile) */
 .nav-menu-toggle {
     background: transparent;
     border: none;
     cursor: pointer;
     width: 36px;
     height: 36px;
-    display: inline-flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
@@ -144,8 +144,9 @@ nav.scrolled {
     transform: translateY(-7.5px) rotate(-45deg);
 }
 
-/* Contenedor flotante de navegación */
+/* Contenedor flotante de navegación (solo mobile) */
 .nav-floating-menu {
+    display: none;
     position: fixed;
     top: 5.2rem;
     right: 5%;
@@ -258,7 +259,12 @@ nav.scrolled {
 }
 
 @media (max-width: 768px) {
+    .nav-menu-toggle {
+        display: inline-flex;
+    }
+
     .nav-floating-menu {
+        display: block;
         left: 1rem;
         right: 1rem;
         width: auto;
