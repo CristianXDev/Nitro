@@ -259,6 +259,10 @@ nav.scrolled {
 }
 
 @media (max-width: 768px) {
+    .nav-btn {
+        display: none;
+    }
+
     .nav-menu-toggle {
         display: inline-flex;
     }
